@@ -1,0 +1,10 @@
+{
+  "name": "noirxlm",
+  "private": true,
+  "workspaces": ["relayer", "frontend"],
+  "scripts": {
+    "build": "npm run build --workspace relayer && npm run build --workspace frontend",
+    "dev:relayer": "npm run dev --workspace relayer",
+    "dev:frontend": "npm run dev --workspace frontend"
+  }
+}

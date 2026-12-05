@@ -1,0 +1,7 @@
+node_modules/
+.next/
+dist/
+target/
+.env
+*.log
+relayer/data/merkle-tree.json

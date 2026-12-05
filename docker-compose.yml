@@ -1,0 +1,20 @@
+services:
+  stellar:
+    image: stellar/quickstart:testing
+    command: --testnet --enable-soroban-rpc
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      retries: 12
+
+  relayer:
+    build: ./relayer
+    env_file: .env
+    depends_on:
+      stellar:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
